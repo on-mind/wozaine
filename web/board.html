@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虚拟板子 · 我在呢</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #1d2430; color: #eef2f7;
+         max-width: 480px; margin: 0 auto; padding: 24px 16px; text-align: center; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #9fb0c3; font-size: 13px; margin-bottom: 24px; }
+  #btn { width: 140px; height: 140px; border-radius: 50%; border: none; cursor: pointer;
+         font-size: 18px; color: #fff; background: #3a4a5e; transition: background .2s; }
+  #btn.listening { background: #2f9e6e; }
+  #btn.speaking { background: #c47f17; }
+  #btn:disabled { opacity: .4; cursor: default; }
+  #status { min-height: 20px; color: #9fb0c3; font-size: 13px; margin: 16px 0; }
+  #log { text-align: left; font-size: 14px; max-height: 300px; overflow-y: auto;
+         background: #242d3a; border-radius: 10px; padding: 12px; }
+  .me { color: #8fd0ff; margin: 6px 0; }
+  .ai { color: #ffd08a; margin: 6px 0; }
+</style>
+</head>
+<body>
+<h1>虚拟板子</h1>
+<div class="sub">这一页代表一块「我在呢」设备：拍一下，说话，等回复</div>
+<button id="btn" disabled>连接中…</button>
+<div id="status"></div>
+<div class="sub">打字也可以：回车发送，回复同样用声音念出来</div>
+<div style="display:flex;gap:8px;margin-bottom:16px;">
+  <input id="textInput" placeholder="打字也可以…" autocomplete="off"
+         style="flex:1;padding:8px 10px;border-radius:8px;border:1px solid #3a4a5e;background:#242d3a;color:#eef2f7;">
+  <button id="textSend" style="padding:8px 14px;border-radius:8px;border:none;background:#3a4a5e;color:#fff;cursor:pointer;">发送</button>
+</div>
+<div id="log"></div>
+<script src="board.js"></script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+账号.txt
 # 你家自己的信息（从 *.example.* 复制后修改）
 family.json
 persona.md

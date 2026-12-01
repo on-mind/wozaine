@@ -18,6 +18,8 @@ API_URL = os.environ.get("DEEPSEEK_API_URL", "https://api.deepseek.com/chat/comp
 API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-chat")
 TIMEOUT = 30
+# 兼容模型可能限制温度（如 Kimi K2 只允许 1），可用 DEEPSEEK_TEMPERATURE 覆盖
+TEMPERATURE = float(os.environ.get("DEEPSEEK_TEMPERATURE", "0.7"))
 
 
 def is_deepseek_official_api(url=None):
@@ -56,7 +58,8 @@ def _build_chat_payload(messages, temperature=0.7, model=None, stream=False):
     payload.update({
         "model": model or MODEL,
         "messages": messages,
-        "temperature": temperature,
+        # TEMPERATURE 优先：兼容模型可能限制温度（如 Kimi K2 只允许 1），调用方传的低温度会被覆盖
+        "temperature": TEMPERATURE,
     })
     if stream:
         payload["stream"] = True
@@ -65,7 +68,9 @@ def _build_chat_payload(messages, temperature=0.7, model=None, stream=False):
     return payload
 
 
-def _chat(messages, temperature=0.7, model=None, timeout=None):
+def _chat(messages, temperature=None, model=None, timeout=None):
+    if temperature is None:
+        temperature = TEMPERATURE
     if not API_KEY:
         raise RuntimeError("DEEPSEEK_API_KEY 未配置")
     resp = requests.post(
